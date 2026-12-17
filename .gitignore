@@ -1,0 +1,7 @@
+node_modules/
+dist/
+crazygames-dist/
+crazygames-upload.zip
+.env
+.env.production
+*.log
