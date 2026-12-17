@@ -548,10 +548,14 @@ export const GameHUD: React.FC<Props> = ({
         </div>
       )}
 
-      {/* Collapsible Online Chat Drawer */}
+      {/* Collapsible Online Chat Drawer (top-right anchored so virtual keyboard on mobile never shifts it away!) */}
       {chatOpen && view.roomType !== 'single' && (
-        <div className="pointer-events-auto fixed bottom-20 right-3 z-30 w-[min(320px,calc(100vw-24px))] shadow-2xl sm:right-4">
-          <div className="relative">
+        <div
+          className={`pointer-events-auto fixed right-3 z-30 flex w-[min(320px,calc(100vw-24px))] flex-col shadow-2xl sm:right-4 ${
+            isCompact ? 'top-12 max-h-[calc(100dvh-64px)]' : 'top-16 max-h-[calc(100dvh-110px)]'
+          }`}
+        >
+          <div className="relative flex min-h-0 flex-1 flex-col">
             <button
               type="button"
               onClick={onToggleChat}

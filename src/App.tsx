@@ -703,8 +703,10 @@ export const App: React.FC = () => {
           winReason={view.winReason}
           players={view.players}
           isHost={Boolean(me?.isHost)}
+          roomType={view.roomType}
           onPlayAgain={handleStartMatch}
           onBackToLobby={() => getSocket().emit('return_to_lobby')}
+          onLeaveRoom={handleLeaveRoom}
         />
       )}
     </div>
